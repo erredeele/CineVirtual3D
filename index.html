@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer-when-downgrade" />
+  <title>CineVirtual 3D — Three.js (HTML, CSS y JS)</title>
+  <link rel="stylesheet" href="./css/style.css" />
+
+  <!-- Import Map para cargar Three.js y CSS3DRenderer desde CDN -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Video HTML5 fuente para THREE.VideoTexture (local o URL directa .mp4/.webm) -->
+  <video
+    id="movieVideo"
+    crossorigin="anonymous"
+    playsinline
+    muted
+    preload="none"
+    style="display: none;"
+  ></video>
+
+  <!-- Capa inferior para CSS3DRenderer (YouTube embebido en 3D detrás del recorte de pantalla) -->
+  <div id="css3d-container"></div>
+
+  <!-- Capa superior para WebGLRenderer -->
+  <div id="canvas-container"></div>
+
+  <!-- Barra superior de estado -->
+  <header class="top-bar">
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>CineVirtual 3D</h1>
+    </div>
+    <div id="seat-status" class="seat-badge">Vista General — Haz clic en una butaca</div>
+  </header>
+
+  <!-- Etiqueta flotante al pasar el mouse sobre un asiento -->
+  <div id="seat-tooltip" class="tooltip hidden">Fila A - Asiento 1</div>
+
+  <!-- Modal para pegar enlace de YouTube o URL de video de internet -->
+  <div id="url-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Reproducir desde YouTube o Internet</h2>
+        <button id="btn-close-modal" class="close-btn" aria-label="Cerrar">✕</button>
+      </div>
+      <p class="modal-desc">
+        Pega un enlace de <b>YouTube</b> o una URL directa a un video compatible con tu navegador. También se admiten streams HLS (<b>.m3u8</b>). En YouTube, el reflejo usa la miniatura y no cambia con cada escena.
+      </p>
+      <div class="modal-input-row">
+        <input
+          id="url-input"
+          type="url"
+          placeholder="https://.../video.mp4 o https://.../stream.m3u8"
+          autocomplete="off"
+        />
+        <button id="btn-load-url" class="hud-btn primary">Cargar</button>
+      </div>
+      <div id="url-feedback" class="modal-feedback"></div>
+      <div class="modal-presets">
+        <span>Ejemplos rápidos:</span>
+        <button class="preset-btn" data-url="https://www.youtube.com/watch?v=GXltg6NJoso&list=RD6DuvxZ-NReA&index=18">YouTube: Video GXltg6NJoso</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel HUD inferior -->
+  <nav id="hud-bar" class="hud-bar hidden" aria-label="Controles del cine">
+    <button id="btn-play" class="hud-btn primary" title="Espacio">▶ Reproducir</button>
+    <button id="btn-mute" class="hud-btn" title="Tecla M">🔇 Silenciado</button>
+    <button id="btn-lights" class="hud-btn">💡 Luces: Sala</button>
+    <button id="btn-curtains" class="hud-btn">🎭 Cortinas</button>
+    <button id="btn-overview" class="hud-btn" title="Tecla Esc">🪑 Vista General</button>
+    <button id="btn-open-url" class="hud-btn url-btn" title="Reproducir video de YouTube o enlace de internet">🌐 YouTube / URL</button>
+    <button id="btn-yt-interact" class="hud-btn hidden" title="Permitir clic directo sobre el reproductor de YouTube">🖱️ Control YT: OFF</button>
+    <label class="hud-btn upload-btn" title="Cargar un video compatible desde tu PC">
+      📂 Video PC
+      <input id="video-upload" type="file" accept="video/*,.mkv,.avi,.mov,.m4v,.ogv" hidden />
+    </label>
+  </nav>
+
+  <button
+    id="btn-toggle-hud"
+    class="hud-toggle"
+    type="button"
+    aria-label="Mostrar controles"
+    aria-controls="hud-bar"
+    aria-expanded="false"
+    title="Mostrar controles"
+  >☰</button>
+
+  <!-- Ayuda rápida -->
+  <div class="shortcuts-hint">
+    Usa flechas o WASD para moverte • Arrastra el ratón para girar • Re Pág/Av Pág subir/bajar • Rueda para zoom • <b>Espacio</b> Play/Pausa • <b>Esc</b> Vista general
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
