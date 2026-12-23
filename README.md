@@ -33,11 +33,15 @@ assets/textures/
 
 ## Ejecución
 
-1. Abre la carpeta en VS Code y presiona F5; selecciona **CineVirtual 3D (Chrome)**.
-2. También puedes iniciar Live Server desde `index.html`.
-3. O ejecuta `python -m http.server 8000` y abre `http://localhost:8000`.
+El proyecto publicado en GitHub Pages no necesita Python ni un backend: GitHub sirve los archivos estáticos.
 
-No abras `index.html` con doble clic (`file://`), ya que el navegador bloquea los módulos JavaScript. Se necesita conexión a Internet para cargar Three.js desde un CDN.
+Para probarlo localmente, el navegador necesita un servidor HTTP porque bloquea los módulos JavaScript al abrir `index.html` con doble clic (`file://`). Puedes elegir una de estas opciones:
+
+- En VS Code, usa la extensión Live Server desde `index.html`; no requiere Python.
+- También puedes presionar F5 y seleccionar **CineVirtual 3D (Chrome)**. Esta configuración inicia `python -m http.server 8000`, por lo que sí requiere Python instalado.
+- O inicia manualmente `python -m http.server 8000` y abre `http://localhost:8000`.
+
+Se necesita conexión a Internet para cargar Three.js desde un CDN.
 
 Al iniciar, no se carga un video predeterminado. Usa **YouTube / URL** o **Video PC** para elegir uno.
 
