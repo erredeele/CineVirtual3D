@@ -73,10 +73,6 @@ configurarInteraccion({
   pantalla
 });
 
-// Carga inicial para GitHub Pages y para ejecuciones locales.
-pantalla.cargarYouTube('GXltg6NJoso');
-document.getElementById('btn-yt-interact').classList.remove('hidden');
-
 // 10. Adaptación al redimensionar la ventana
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
