@@ -30,6 +30,7 @@ export function crearSala(materiales) {
     materiales.techo
   );
   techo.position.set(0, altura + grosor / 2, 0);
+  techo.receiveShadow = true;
   estructuraGroup.add(techo);
 
   // --- Paredes (frontal, trasera, izquierda, derecha) ---
@@ -38,6 +39,7 @@ export function crearSala(materiales) {
     materiales.paredAcustica
   );
   paredFrontal.position.set(0, altura / 2, -profundidad / 2);
+  paredFrontal.castShadow = true;
   paredFrontal.receiveShadow = true;
   estructuraGroup.add(paredFrontal);
 
@@ -46,6 +48,7 @@ export function crearSala(materiales) {
     materiales.paredAcustica
   );
   paredTrasera.position.set(0, altura / 2, profundidad / 2);
+  paredTrasera.castShadow = true;
   paredTrasera.receiveShadow = true;
   estructuraGroup.add(paredTrasera);
 
@@ -54,6 +57,7 @@ export function crearSala(materiales) {
     materiales.paredAcustica
   );
   paredIzq.position.set(-ancho / 2, altura / 2, 0);
+  paredIzq.castShadow = true;
   paredIzq.receiveShadow = true;
   estructuraGroup.add(paredIzq);
 
@@ -62,6 +66,7 @@ export function crearSala(materiales) {
     materiales.paredAcustica
   );
   paredDer.position.set(ancho / 2, altura / 2, 0);
+  paredDer.castShadow = true;
   paredDer.receiveShadow = true;
   estructuraGroup.add(paredDer);
 
@@ -71,6 +76,7 @@ export function crearSala(materiales) {
     materiales.maderaEscenario
   );
   escenario.position.set(0, 0.225, -8.5);
+  escenario.castShadow = true;
   escenario.receiveShadow = true;
   estructuraGroup.add(escenario);
 
@@ -120,6 +126,10 @@ export function crearSala(materiales) {
       new THREE.MeshStandardMaterial({ map: tex, roughness: 0.45, metalness: 0.05 })
     );
     lamina.position.z = 0.035;
+    marco.castShadow = true;
+    marco.receiveShadow = true;
+    lamina.castShadow = true;
+    lamina.receiveShadow = true;
     g.add(marco, lamina);
     g.position.set(x, y, z);
     g.rotation.y = rotY;
@@ -134,12 +144,16 @@ export function crearSala(materiales) {
   proyectorGroup.name = 'proyectorGroup';
 
   const carcasa = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.65, 0.9), materiales.metalOscuro);
+  carcasa.castShadow = true;
+  carcasa.receiveShadow = true;
   proyectorGroup.add(carcasa);
 
   const lente = new THREE.Mesh(
     new THREE.CylinderGeometry(0.14, 0.17, 0.35, 24),
     new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x1d4ed8, emissiveIntensity: 0.7, roughness: 0.15, metalness: 0.8 })
   );
+  lente.castShadow = true;
+  lente.receiveShadow = true;
   lente.rotation.x = Math.PI / 2;
   lente.position.set(0, 0, -0.55);
   proyectorGroup.add(lente);

@@ -9,6 +9,7 @@ Proyecto de una sala de cine virtual e interactiva en 3D, construido con Three.j
 ## Funciones
 
 - Modo Cine con iluminación reducida y luz tenue en el pasillo y los apliques.
+- Sombras suaves de las luces puntuales y del foco del proyector; las luces ambiental y hemisférica aportan luz general, pero no proyectan sombras.
 - Movimiento libre con flechas o WASD, giro con el ratón, movimiento vertical con Re Pág/Av Pág y zoom con la rueda.
 - Reproducción de videos locales, enlaces directos compatibles y YouTube.
 - Soporte para streams HLS (`.m3u8`); el servidor del stream debe permitir CORS.

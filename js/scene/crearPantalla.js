@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { CSS3DObject } from 'three/addons/renderers/CSS3DRenderer.js';
+import { configurarSombraPuntual } from './iluminacion.js';
 
 /**
  * Extrae el ID de un enlace de YouTube (watch?v=, youtu.be/, embed/, shorts/).
@@ -81,6 +82,10 @@ export function crearPantalla(videoElement, materiales, cssScene) {
   const bordeDer = new THREE.Mesh(new THREE.BoxGeometry(grosorMarco, alto, profMarco), marcoMat);
   bordeDer.position.set(ancho / 2 + grosorMarco / 2, 0, -0.02);
 
+  [bordeSup, bordeInf, bordeIzq, bordeDer].forEach((borde) => {
+    borde.castShadow = true;
+    borde.receiveShadow = true;
+  });
   pantallaGroup.add(bordeSup, bordeInf, bordeIzq, bordeDer);
 
   // Cortinas laterales
@@ -111,10 +116,12 @@ export function crearPantalla(videoElement, materiales, cssScene) {
 
   // Luz de rebote de pantalla hacia las primeras filas
   const luzPantalla = new THREE.PointLight(0xffffff, 0, 26, 1.4);
+  configurarSombraPuntual(luzPantalla);
   luzPantalla.position.set(0, 0, 1.4);
   pantallaGroup.add(luzPantalla);
 
   const luzReflejo = new THREE.PointLight(0xffffff, 0, 30, 1.0);
+  configurarSombraPuntual(luzReflejo);
   luzReflejo.position.set(0, 1.2, 1.8);
   pantallaGroup.add(luzReflejo);
 
@@ -534,11 +541,19 @@ export function crearPantalla(videoElement, materiales, cssScene) {
     const objetivoX = cortinasAbiertas ? 5.8 : 2.12;
     const objetivoScaleX = cortinasAbiertas ? 0.95 : 1.52;
     const factor = Math.min(1, dt * 4.0);
+    const izqXAnterior = cortinaIzq.position.x;
+    const derXAnterior = cortinaDer.position.x;
+    const izqScaleAnterior = cortinaIzq.scale.x;
+    const derScaleAnterior = cortinaDer.scale.x;
 
     cortinaIzq.position.x = THREE.MathUtils.lerp(cortinaIzq.position.x, -objetivoX, factor);
     cortinaDer.position.x = THREE.MathUtils.lerp(cortinaDer.position.x, objetivoX, factor);
     cortinaIzq.scale.x = THREE.MathUtils.lerp(cortinaIzq.scale.x, objetivoScaleX, factor);
     cortinaDer.scale.x = THREE.MathUtils.lerp(cortinaDer.scale.x, objetivoScaleX, factor);
+    const sombrasCambiaron = Math.abs(cortinaIzq.position.x - izqXAnterior) > 0.0001
+      || Math.abs(cortinaDer.position.x - derXAnterior) > 0.0001
+      || Math.abs(cortinaIzq.scale.x - izqScaleAnterior) > 0.0001
+      || Math.abs(cortinaDer.scale.x - derScaleAnterior) > 0.0001;
 
     const fraccionCubierta = (grupo) => THREE.MathUtils.clamp(
       (ancho / 2 - (Math.abs(grupo.position.x) - (2.8 * grupo.scale.x) / 2)) / ancho + 0.012,
@@ -603,6 +618,8 @@ export function crearPantalla(videoElement, materiales, cssScene) {
       colorDisponible ? 0.16 + fuerzaReflejo * 0.28 : 0,
       factor
     );
+
+    return sombrasCambiaron;
   }
 
   return {

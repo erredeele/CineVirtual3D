@@ -32,7 +32,10 @@ const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true });
 renderer.setClearColor(0x000000, 0);
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
-renderer.shadowMap.enabled = false;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate = false;
+renderer.shadowMap.needsUpdate = true;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.3;
 
@@ -91,7 +94,7 @@ function animar() {
 
   controladorCamara.actualizar(dt);
   iluminacion.actualizarIluminacion(dt, hazMat, reproduciendo);
-  pantalla.actualizarCortinas(dt);
+  if (pantalla.actualizarCortinas(dt)) renderer.shadowMap.needsUpdate = true;
 
   renderer.render(scene, camera);
   cssRenderer.render(cssScene, camera);

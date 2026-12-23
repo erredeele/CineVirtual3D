@@ -1,5 +1,15 @@
 import * as THREE from 'three';
 
+export function configurarSombraPuntual(luz) {
+  luz.castShadow = true;
+  luz.shadow.mapSize.set(256, 256);
+  luz.shadow.camera.near = 0.1;
+  luz.shadow.camera.far = luz.distance;
+  luz.shadow.bias = -0.0001;
+  luz.shadow.normalBias = 0.02;
+  luz.shadow.camera.updateProjectionMatrix();
+}
+
 /**
  * Sistema de iluminación mejorado:
  * - En modo Cine reduce la iluminación ambiental y de sala para conservar el
@@ -36,6 +46,8 @@ export function crearIluminacion(materiales) {
         new THREE.CylinderGeometry(0.09, 0.12, 0.42, 16),
         materiales.metalOscuro
       );
+      cuerpo.castShadow = true;
+      cuerpo.receiveShadow = true;
       apliqueGroup.add(cuerpo);
 
       const difusor = new THREE.Mesh(
@@ -43,9 +55,12 @@ export function crearIluminacion(materiales) {
         bombillasMat
       );
       difusor.position.y = 0.02;
+      difusor.castShadow = true;
+      difusor.receiveShadow = true;
       apliqueGroup.add(difusor);
 
       const point = new THREE.PointLight(0xffdca8, 4.2, 14, 1.5);
+      configurarSombraPuntual(point);
       point.position.set(xPared < 0 ? 0.4 : -0.4, 0.05, 0);
       apliqueGroup.add(point);
       apliquesPointLights.push(point);
@@ -57,6 +72,7 @@ export function crearIluminacion(materiales) {
 
   // Luz tenue de apoyo en el pasillo central (siempre visible en modo cine)
   const luzPasillo = new THREE.PointLight(0xffcc80, 1.8, 15, 1.4);
+  configurarSombraPuntual(luzPasillo);
   luzPasillo.position.set(0, 2.4, 2.2);
   lucesGroup.add(luzPasillo);
 
@@ -67,7 +83,11 @@ export function crearIluminacion(materiales) {
   spotProyector.castShadow = true;
   spotProyector.shadow.mapSize.width = 512;
   spotProyector.shadow.mapSize.height = 512;
-  spotProyector.shadow.bias = -0.0005;
+  spotProyector.shadow.bias = -0.0001;
+  spotProyector.shadow.normalBias = 0.02;
+  spotProyector.shadow.camera.near = 0.1;
+  spotProyector.shadow.camera.far = spotProyector.distance;
+  spotProyector.shadow.camera.updateProjectionMatrix();
 
   lucesGroup.add(spotProyector);
   lucesGroup.add(spotProyector.target);

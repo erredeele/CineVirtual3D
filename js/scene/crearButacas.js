@@ -17,7 +17,6 @@ export function crearButaca(filaLetra, numero, materiales) {
     materiales.metalOscuro
   );
   base.position.set(0, 0.14, 0);
-  base.receiveShadow = true;
   butacaGroup.add(base);
 
   // Cojín del asiento
@@ -26,7 +25,6 @@ export function crearButaca(filaLetra, numero, materiales) {
     tapizMat
   );
   cojin.position.set(0, 0.36, 0.02);
-  cojin.receiveShadow = true;
   butacaGroup.add(cojin);
 
   // Respaldo ligeramente reclinado
@@ -36,7 +34,6 @@ export function crearButaca(filaLetra, numero, materiales) {
   );
   respaldo.position.set(0, 0.78, 0.32);
   respaldo.rotation.x = 0.14;
-  respaldo.receiveShadow = true;
   butacaGroup.add(respaldo);
 
   // Cabecera acolchada superior
@@ -45,7 +42,6 @@ export function crearButaca(filaLetra, numero, materiales) {
     tapizMat
   );
   cabecera.position.set(0, 1.15, 0.36);
-  cabecera.castShadow = true;
   butacaGroup.add(cabecera);
 
   // Apoyabrazos izquierdo y derecho
@@ -73,6 +69,8 @@ export function crearButaca(filaLetra, numero, materiales) {
   // Asociamos cada malla hija a su butaca padre para facilitar el Raycaster
   butacaGroup.traverse((child) => {
     if (child.isMesh) {
+      child.castShadow = true;
+      child.receiveShadow = true;
       child.userData.butacaParent = butacaGroup;
     }
   });
