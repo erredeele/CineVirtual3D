@@ -1,0 +1,58 @@
+# CineVirtual 3D
+
+Proyecto de una sala de cine virtual e interactiva en 3D, construido con Three.js, HTML, CSS y JavaScript. Permite recorrer la sala, controlar la cámara y reproducir videos en una pantalla de cine.
+
+## Demo en línea
+
+[Abrir CineVirtual 3D](https://erredeele.github.io/CineVirtual3D/)
+
+## Funciones
+
+- Modo Cine con iluminación reducida y luz tenue en el pasillo y los apliques.
+- Movimiento libre con flechas o WASD, giro con el ratón, movimiento vertical con Re Pág/Av Pág y zoom con la rueda.
+- Reproducción de videos locales, enlaces directos compatibles y YouTube.
+- Soporte para streams HLS (`.m3u8`); el servidor del stream debe permitir CORS.
+- Pantalla junto a la pared, cortinas y reflejo de color en la sala.
+- El reflejo de videos locales se calcula a partir de sus fotogramas. En YouTube se aproxima usando la miniatura y no cambia con cada escena.
+
+## Estructura
+
+```text
+index.html
+css/style.css
+js/main.js
+js/scene/texturas.js
+js/scene/crearSala.js
+js/scene/crearButacas.js
+js/scene/crearPantalla.js
+js/scene/iluminacion.js
+js/interaction/camara.js
+js/interaction/interaccion.js
+assets/textures/
+```
+
+## Ejecución
+
+1. Abre la carpeta en VS Code y presiona F5; selecciona **CineVirtual 3D (Chrome)**.
+2. También puedes iniciar Live Server desde `index.html`.
+3. O ejecuta `python -m http.server 8000` y abre `http://localhost:8000`.
+
+No abras `index.html` con doble clic (`file://`), ya que el navegador bloquea los módulos JavaScript. Se necesita conexión a Internet para cargar Three.js desde un CDN.
+
+Al iniciar, no se carga un video predeterminado. Usa **YouTube / URL** o **Video PC** para elegir uno.
+
+## Controles
+
+- Flechas o WASD: moverse por la sala.
+- Arrastrar el ratón: girar la cámara.
+- Re Pág/Av Pág: subir o bajar.
+- Shift: moverse más rápido.
+- Rueda del ratón: zoom.
+- Clic en una butaca: ir a esa posición.
+- **Luces: Cine**: reducir la iluminación de la sala.
+- **☰**: mostrar u ocultar los controles.
+- En YouTube, activa **Control YT** para usar la barra de progreso, subtítulos y ajustes del reproductor; desactívalo para volver a controlar la cámara.
+
+## Rendimiento
+
+Los videos cargados desde la PC usan una URL temporal del archivo, sin copiar el video completo a memoria. No hay un límite de tamaño impuesto por la página, aunque la reproducción depende del espacio disponible y de los formatos y códecs compatibles con el navegador. Los archivos grandes pueden tardar más en iniciar.
