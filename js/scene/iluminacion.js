@@ -65,7 +65,7 @@ export function crearIluminacion(materiales) {
       apliqueGroup.add(point);
       apliquesPointLights.push(point);
 
-      apliqueGroup.position.set(xPared, 4.1, zPos);
+      apliqueGroup.position.set(xPared, 5.5, zPos);
       lucesGroup.add(apliqueGroup);
     });
   });

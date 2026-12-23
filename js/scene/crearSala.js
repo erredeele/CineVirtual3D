@@ -136,8 +136,23 @@ export function crearSala(materiales) {
     return g;
   };
 
-  estructuraGroup.add(crearPoster(posterTex1, -7.33, 3.6, -4.5, Math.PI / 2));
-  estructuraGroup.add(crearPoster(posterTex2, 7.33, 3.6, -4.5, -Math.PI / 2));
+  const posicionesApliques = [-4.2, 0.8, 5.6];
+  posicionesApliques.forEach((zPos, indice) => {
+    estructuraGroup.add(crearPoster(
+      indice % 2 === 0 ? posterTex1 : posterTex2,
+      -7.33,
+      4.15,
+      zPos,
+      Math.PI / 2
+    ));
+    estructuraGroup.add(crearPoster(
+      indice % 2 === 0 ? posterTex2 : posterTex1,
+      7.33,
+      4.15,
+      zPos,
+      -Math.PI / 2
+    ));
+  });
 
   // --- Cabina y proyector posterior ---
   const proyectorGroup = new THREE.Group();
